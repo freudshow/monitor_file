@@ -1,0 +1,46 @@
+# ---- .NET 构建产物 ----
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+# ---- Visual Studio / Rider ----
+.vs/
+.idea/
+*.sln.iml
+_ReSharper*/
+*.DotSettings.user
+.vscode/
+
+# ---- 测试与覆盖率 ----
+[Tt]est[Rr]esult*/
+BenchmarkDotNet.Artifacts/
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
+*.trx
+
+# ---- NuGet ----
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+
+# ---- 发布输出 ----
+publish/
+[Pp]ublish/
+
+# ---- 其他 ----
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
