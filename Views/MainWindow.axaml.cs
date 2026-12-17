@@ -16,6 +16,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+        // 关闭窗口时把当前参数写回配置文件（含自动换行等界面选项）
+        Closing += (_, _) => _subscribed?.PersistSettings();
     }
 
     protected override void OnDataContextChanged(EventArgs e)

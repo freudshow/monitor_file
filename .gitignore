@@ -44,3 +44,6 @@ publish/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- 运行时配置（含加密密码，不入库） ----
+monitor.config.json

@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
+using Avalonia.Media;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -37,6 +40,35 @@ public partial class MainViewModel : ViewModelBase
     {
         // UI 线程创建，Tick 回到 UI 线程；约 60fps 合并刷新
         _uiTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(16), DispatcherPriority.Background, OnUiTick);
+
+        LoadSettings();
+    }
+
+    /// <summary>从配置文件恢复上次的连接参数与界面选项。</summary>
+    private void LoadSettings()
+    {
+        var settings = AppSettings.Load();
+        Host = settings.Host;
+        Port = settings.Port;
+        UserName = settings.UserName;
+        Password = AppSettings.UnprotectPassword(settings.PasswordProtected);
+        RemotePath = settings.RemotePath;
+        AutoScroll = settings.AutoScroll;
+        AutoWrap = settings.AutoWrap;
+    }
+
+    /// <summary>把当前连接参数与界面选项写入配置文件；连接前调用。</summary>
+    public void PersistSettings()
+    {
+        var settings = AppSettings.Load();
+        settings.Host = Host;
+        settings.Port = Port;
+        settings.UserName = UserName;
+        settings.PasswordProtected = AppSettings.ProtectPassword(Password);
+        settings.RemotePath = RemotePath;
+        settings.AutoScroll = AutoScroll;
+        settings.AutoWrap = AutoWrap;
+        settings.Save();
     }
 
     [ObservableProperty]
@@ -66,6 +98,15 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private bool _autoScroll = true;
 
+    /// <summary>是否自动换行；为 false 时长行横向滚动。</summary>
+    [ObservableProperty]
+    private bool _autoWrap = true;
+
+    /// <summary>供日志控件绑定的换行模式。</summary>
+    public TextWrapping TextWrappingMode => AutoWrap ? TextWrapping.Wrap : TextWrapping.NoWrap;
+
+    partial void OnAutoWrapChanged(bool value) => OnPropertyChanged(nameof(TextWrappingMode));
+
     public string ToggleButtonText => IsRunning ? "停止" : "开始";
 
     partial void OnIsRunningChanged(bool value) => OnPropertyChanged(nameof(ToggleButtonText));
@@ -94,6 +135,9 @@ public partial class MainViewModel : ViewModelBase
             StatusText = "端口号无效";
             return;
         }
+
+        // 连接前记住本次参数，下次启动自动带回
+        PersistSettings();
 
         IsRunning = true;
         StatusText = "连接中...";

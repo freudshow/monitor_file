@@ -38,6 +38,7 @@
         <!-- 工具条 -->
         <DockPanel Grid.Row="1" Margin="0,0,0,6" LastChildFill="False">
             <CheckBox DockPanel.Dock="Left" Content="自动滚动" IsChecked="{Binding AutoScroll}" />
+            <CheckBox DockPanel.Dock="Left" Content="自动换行" IsChecked="{Binding AutoWrap}" Margin="16,0,0,0" />
             <Button DockPanel.Dock="Left" Content="清屏" Command="{Binding ClearLogCommand}" Margin="16,0,0,0" />
             <Button DockPanel.Dock="Left" Content="另存为" Command="{Binding SaveAsCommand}" Margin="8,0,0,0" />
             <TextBlock DockPanel.Dock="Right" Text="{Binding StatusText}" VerticalAlignment="Center" />
@@ -49,7 +50,7 @@
                           HorizontalScrollBarVisibility="Auto"
                           VerticalScrollBarVisibility="Auto">
                 <SelectableTextBlock Text="{Binding LogText}"
-                                     TextWrapping="Wrap"
+                                     TextWrapping="{Binding TextWrappingMode}"
                                      FontFamily="Cascadia Mono, Consolas, DejaVu Sans Mono, monospace"
                                      FontSize="12"
                                      Padding="6" />
