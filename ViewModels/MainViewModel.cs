@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
+using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -105,7 +106,18 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>供日志控件绑定的换行模式。</summary>
     public TextWrapping TextWrappingMode => AutoWrap ? TextWrapping.Wrap : TextWrapping.NoWrap;
 
-    partial void OnAutoWrapChanged(bool value) => OnPropertyChanged(nameof(TextWrappingMode));
+    /// <summary>
+    /// 换行时禁用横向滚动条。ScrollViewer 一旦允许横向滚动就会给内容无限宽度，
+    /// TextWrapping=Wrap 便没有可折行的边界，长行仍然不会自动换行。
+    /// </summary>
+    public ScrollBarVisibility HorizontalScrollMode =>
+        AutoWrap ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto;
+
+    partial void OnAutoWrapChanged(bool value)
+    {
+        OnPropertyChanged(nameof(TextWrappingMode));
+        OnPropertyChanged(nameof(HorizontalScrollMode));
+    }
 
     public string ToggleButtonText => IsRunning ? "停止" : "开始";
 

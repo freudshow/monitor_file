@@ -47,7 +47,7 @@
         <!-- 日志区：ScrollViewer 包裹 SelectableTextBlock，按行渲染开销低，可选中复制 -->
         <Border Grid.Row="2" BorderBrush="#30000000" BorderThickness="1">
             <ScrollViewer x:Name="LogScrollViewer"
-                          HorizontalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="{Binding HorizontalScrollMode}"
                           VerticalScrollBarVisibility="Auto">
                 <SelectableTextBlock Text="{Binding LogText}"
                                      TextWrapping="{Binding TextWrappingMode}"
